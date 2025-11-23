@@ -538,7 +538,13 @@ class EmailSender
 			$preview?1:$enumer
 		);
 	}
-	public static function makeHeader($email, $type="htmle", $boundary, $files=null) {
+	public static function makeHeader(
+    string $email,
+    string $boundary,
+    string $type = "htmle",
+    array  $files = null
+)
+{
 		$fromname=trim($email->from_name); $fromname=substr($fromname,0,100);
 		$frommail=trim($email->from_email);  $frommail=substr($frommail,0,100);
 		$from="=?UTF-8?B?".base64_encode($fromname)."?= <$frommail>";
